@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local-only: Claude harness settings and planning artifacts
+.claude/
+docs/superpowers/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
