@@ -34,13 +34,15 @@ describe('fetchTopPosts', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('fetches and parses posts', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+    const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => sampleJson,
-    }));
+    });
+    vi.stubGlobal('fetch', fetchMock);
     const posts = await fetchTopPosts(2);
     expect(posts).toHaveLength(2);
     expect(posts[0].title).toBe('Frame announced tomorrow');
+    expect(fetchMock.mock.calls[0][0]).toContain('limit=2');
   });
 
   it('throws when the response is not ok', async () => {
