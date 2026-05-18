@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(superpowers:brainstorming)",
+      "Skill(superpowers:writing-plans)",
+      "Skill(superpowers:subagent-driven-development)",
+      "Bash(npm create *)",
+      "Bash(shopt -s dotglob)",
+      "Bash(mv .vite-tmp/* .)",
+      "Bash(shopt -u dotglob)",
+      "Bash(setopt local_options glob_dots)",
+      "Bash(npm install *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
