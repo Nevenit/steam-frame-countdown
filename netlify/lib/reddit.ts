@@ -1,19 +1,29 @@
 import type { RedditPost } from '../../shared/types';
 
+interface RedditChildData {
+  title?: unknown;
+  score?: unknown;
+  permalink?: unknown;
+}
+
+interface RedditListing {
+  data?: { children?: { data?: RedditChildData }[] };
+}
+
 function topUrl(limit: number): string {
   return `https://www.reddit.com/r/SteamFrame/top.json?t=day&limit=${limit}`;
 }
 
 export function parseRedditTop(json: unknown, limit: number): RedditPost[] {
-  const children = (json as any)?.data?.children ?? [];
+  const children = (json as RedditListing)?.data?.children ?? [];
   return children
-    .map((c: any) => c?.data)
-    .filter(Boolean)
+    .map((c) => c?.data)
+    .filter((d): d is RedditChildData => Boolean(d))
     .slice(0, limit)
-    .map((d: any) => ({
+    .map((d) => ({
       title: String(d.title ?? ''),
       score: Number(d.score ?? 0),
-      permalink: `https://www.reddit.com${d.permalink ?? ''}`,
+      permalink: `https://www.reddit.com${String(d.permalink ?? '')}`,
     }));
 }
 
