@@ -23,12 +23,17 @@ export function buildPrompt(posts: RedditPost[]): string {
 }
 
 export function parseLLMResponse(raw: string): { headline: string; sentences: string[] } {
-  const cleaned = raw
-    .trim()
-    .replace(/^```(?:json)?/i, '')
-    .replace(/```$/, '')
-    .trim();
-  const parsed = JSON.parse(cleaned);
+  const start = raw.indexOf('{');
+  const end = raw.lastIndexOf('}');
+  if (start === -1 || end === -1 || end < start) {
+    throw new Error('LLM response contained no JSON object');
+  }
+  let parsed: { headline?: unknown; sentences?: unknown };
+  try {
+    parsed = JSON.parse(raw.slice(start, end + 1));
+  } catch {
+    throw new Error('LLM response was not valid JSON');
+  }
   if (typeof parsed.headline !== 'string' || !Array.isArray(parsed.sentences)) {
     throw new Error('LLM response missing headline or sentences');
   }

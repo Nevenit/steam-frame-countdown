@@ -34,4 +34,13 @@ describe('parseLLMResponse', () => {
   it('throws when required fields are missing', () => {
     expect(() => parseLLMResponse('{"headline":"H"}')).toThrow(/sentences/);
   });
+
+  it('extracts JSON even with leading prose before a code fence', () => {
+    const raw = 'Here is the JSON:\n```json\n{"headline":"H","sentences":["s"]}\n```';
+    expect(parseLLMResponse(raw)).toEqual({ headline: 'H', sentences: ['s'] });
+  });
+
+  it('throws a clear error for input with no JSON object', () => {
+    expect(() => parseLLMResponse('not json at all')).toThrow(/no JSON object/);
+  });
 });
